@@ -48,7 +48,8 @@ The MVP exports review-ready drafts and supporting files. It does not publish to
 - Visibility: public, as requested to make the GitHub ruleset enforceable on the current plan. Review the full history and all files before sharing additional sensitive material.
 - Default branch: `main`.
 - A `Protect main` ruleset is active and requires pull requests, prevents deletion, and currently requires one approval. There is only one collaborator (the owner), so an independent approval is unavailable. Set required approvals to 0 until a collaborator can review, then restore the requirement to 1.
-- Configure the `quality` and `codeql` status checks as required after the first successful CI runs have registered those check names.
+- The ruleset does not yet list a force-push blocking rule; enable it in repository settings. Configure the `quality` and `codeql` status checks as required after the first successful CI runs register those check names.
+- The initial CI run is awaiting repository-owner approval (`action_required`) in the Actions tab. Approve it before expecting PR status checks.
 
 ## Provider package
 

@@ -5,6 +5,12 @@
 **Last updated:** 2026-12-22
 **Policy:** Only mark work complete when the artifact exists and its acceptance condition has been checked.
 
+## Repository setup (T009)
+
+The repository is public on the owner's request, with `main` as default branch and an active `Protect main` ruleset. The current ruleset requires pull requests, prevents branch deletion, and requires one approving review. The ruleset does not currently list a non-fast-forward rule. It has no bypass actors.
+
+Only the repository owner is a collaborator, so the one-approval requirement cannot currently be met independently. The integration also denied editing the ruleset. Adjust settings manually: allow 0 approvals while solo (restore 1 after adding a reviewer with write access), enable the rule blocking force pushes, and require the `quality` and `codeql` checks once they have completed successfully.
+
 ## Completed or substantially prepared in this pass
 
 | Task | Status | Evidence / qualification |
@@ -28,7 +34,7 @@
 | Tasks | Status | Why / next action |
 |---|---|---|
 | T012 | Manual owner decision | Choose a license (or intentionally leave no license). Public visibility does not grant reuse rights. |
-| T017 / branch ruleset | Partial; manual settings required | `Protect main` is active and requires a PR plus 1 approval. Only the owner is currently a collaborator, so a second reviewer is unavailable. The integration denied ruleset update. Set required approvals to 0 while solo, then 1 after adding a collaborator; select `quality` and `codeql` checks once CI has reported them. |
+| T017 / branch ruleset | Partial; manual settings required | CI is configured, but its first GitHub Actions run is `action_required` and has no checks yet. An owner must approve the workflow run in Actions. The ruleset currently requires a PR plus 1 approval, but only the owner is a collaborator; it also lacks a listed non-fast-forward rule. The integration denied ruleset update. Set approvals to 0 while solo, enable force-push protection, then set approvals to 1 after adding a collaborator; select `quality` and `codeql` checks once CI has reported them. |
 | T023–T035 | Not implemented | Requires approval of T022 DB decisions and a database/runtime choice; includes migrations, repository layer, state machine, Redis queue, idempotency, storage, API, auth and audit implementation. |
 | T036–T049 | Not implemented | Requires finalized API contract, guard policy, workflow engine, and approval/budget/checkpoint choices. Security-sensitive URL fetching and upload scanning need dedicated review and tests. |
 | T050–T101 | Not implemented | Research, generation, fact-check, rights, voice, render, metadata, caption, compliance, and publishing guards require provider/tool choices, licensed media/voice and substantial tests. Several are outside the current draft-only MVP. |
@@ -42,6 +48,8 @@
 - [ ] Decide license and contribution terms before accepting external code contributions.
 - [ ] Review the generated T022 schema; confirm PostgreSQL and local development DB choice.
 - [ ] Update `Protect main`: set required approvals to 0 while there is no independent reviewer; require 1 after a collaborator with write access is available.
+- [ ] Enable the ruleset option that blocks force pushes to `main`.
+- [ ] Approve the first CI workflow run from the repository's Actions page; it currently shows `action_required`.
 - [ ] After CI has run, require the `quality` and `codeql` status checks on `main`.
 - [ ] Verify `AI_VIDEO_` environment values and secrets locally; never paste credentials into chat or commit them.
 - [ ] Obtain human approval for product scope, roles, data retention and backup objectives.
