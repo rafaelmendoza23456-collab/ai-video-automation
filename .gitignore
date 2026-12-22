@@ -1,0 +1,29 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local data and generated media
+data/
+artifacts/
+renders/
+*.db
+*.sqlite
+*.sqlite3
+
+# Tool and OS noise
+.DS_Store
+Thumbs.db

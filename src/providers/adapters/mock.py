@@ -15,10 +15,7 @@ from ..models import (
 
 class MockLLMProvider(LLMProvider):
     async def generate(self, request: LLMRequest) -> LLMResponse:
-        text = (
-            "Draft: "
-            f"{request.prompt[:200]}"
-        )
+        text = f"Draft: {request.prompt[:200]}"
         return LLMResponse(
             text=text,
             model="mock-llm",
@@ -43,7 +40,7 @@ class MockTTSProvider(TTSProvider):
 class MockVideoProvider(VideoGenerationProvider):
     async def generate_video(self, request: VideoRequest) -> VideoResponse:
         return VideoResponse(
-            bytes=f"mock-video:{request.prompt[:80]}".encode("utf-8"),
+            bytes=f"mock-video:{request.prompt[:80]}".encode(),
             media_type="video/mp4",
             width=request.width,
             height=request.height,

@@ -28,13 +28,13 @@ class ProviderFactory:
         self.selection = selection
 
     def llm(self) -> LLMProvider:
-        return self.registry.get(LLMProvider, self.selection.llm)
+        return self.registry.get_llm(self.selection.llm)
 
     def tts(self) -> TTSProvider:
-        return self.registry.get(TTSProvider, self.selection.tts)
+        return self.registry.get_tts(self.selection.tts)
 
     def video(self) -> VideoGenerationProvider:
-        return self.registry.get(VideoGenerationProvider, self.selection.video)
+        return self.registry.get_video(self.selection.video)
 
     def storage(self) -> StorageProvider:
-        return self.registry.get(StorageProvider, self.selection.storage)
+        return self.registry.get_storage(self.selection.storage)

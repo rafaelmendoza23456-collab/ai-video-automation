@@ -11,7 +11,33 @@ Local-first, draft-only AI-assisted short-form video production for Filipino aud
 - [`docs/roles-and-approvals.md`](docs/roles-and-approvals.md) — roles and approval gates
 - [`docs/architecture.md`](docs/architecture.md) — components, data flow, and failure paths
 - [`docs/risk-register.md`](docs/risk-register.md) — project risk register
+- [`docs/database-schema.md`](docs/database-schema.md) — proposed data model
+- [`docs/engineering-backlog-status.md`](docs/engineering-backlog-status.md) — T010–T148 implementation status and manual blockers
 - [`src/providers/`](src/providers/) — provider-neutral Python interfaces, models, registry, and mock adapters
+
+## Prerequisites and local setup
+
+- Python 3.12
+- [uv](https://docs.astral.sh/uv/)
+- Git
+
+```sh
+git clone https://github.com/rafaelmendoza23456-collab/ai-video-automation.git
+cd ai-video-automation
+uv sync --locked --all-groups
+cp .env.example .env
+uv run pytest
+```
+
+Run local quality checks with `sh scripts/check.sh`, and install the optional local Git hooks with `uv run pre-commit install`.
+
+## Environment variables
+
+Settings use the `AI_VIDEO_` prefix. See [`.env.example`](.env.example) for names and safe defaults. The default providers are mocks; external-provider credentials are optional until an adapter is explicitly configured. Never commit `.env` or paste credentials into prompts or logs.
+
+## License and contributions
+
+This repository currently has no `LICENSE`; public visibility does not grant permission to reuse the code. See [`CONTRIBUTING.md`](CONTRIBUTING.md) before proposing changes. A license decision is pending project-owner approval.
 
 ## Publishing policy
 
@@ -19,10 +45,11 @@ The MVP exports review-ready drafts and supporting files. It does not publish to
 
 ## Repository settings
 
-- Visibility: private, to keep early product and implementation materials restricted to the project owner.
+- Visibility: public, as requested to make the GitHub ruleset enforceable on the current plan. Review the full history and all files before sharing additional sensitive material.
 - Default branch: `main`.
-- Collaborators at setup: repository owner only; required pull-request review is not applicable until collaborators are added.
-- Branch protection: not configured. The active GitHub integration denied access to the branch-protection settings API, so this must be enabled by an authorized repository administrator before adding collaborators or relying on protected merges.
+- A `Protect main` ruleset is active and requires pull requests, prevents deletion, and currently requires one approval. There is only one collaborator (the owner), so an independent approval is unavailable. Set required approvals to 0 until a collaborator can review, then restore the requirement to 1.
+- The ruleset does not yet list a force-push blocking rule; enable it in repository settings. Configure the `quality` and `codeql` status checks as required after the first successful CI runs register those check names.
+- The initial CI run is awaiting repository-owner approval (`action_required`) in the Actions tab. Approve it before expecting PR status checks.
 
 ## Provider package
 
