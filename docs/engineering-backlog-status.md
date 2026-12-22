@@ -28,6 +28,18 @@ Only the repository owner is a collaborator, so the one-approval requirement can
 | T020 Error taxonomy | Done | Validation, transient/permanent provider, quota, policy, timeout, internal categories with retryability, tests. |
 | T021 IDs and trace conventions | Done | UUID helpers and context propagation for job/task/asset/trace; tests. |
 | T022 Database schema | Draft complete | `docs/database-schema.md` has ERD, keys, indexes, constraints and retention notes; requires owner/architecture review. |
+| T023 Database migrations | Done | Initial Alembic migration upgraded, downgraded, and replayed successfully against SQLite. PostgreSQL remains the target for deployment. |
+| T024 Repository/data access | Draft complete | SQLAlchemy async models and `JobRepository` isolate parameterized job/audit access. Integration coverage can expand for PostgreSQL. |
+| T025 Job state model | Done | T003 lifecycle transitions are encoded and invalid transitions are rejected in unit tests. |
+| T026 Redis and worker queue | Draft complete | Queue names, Redis Stream/XADD adapter, and Docker Compose Redis service are present. Runtime smoke test needs Redis daemon. |
+| T027 Retry and DLQ policy | Partial | Timeout/transient/permanent error taxonomy and bounded retry settings exist; DLQ and exponential-backoff worker policy remain incomplete. |
+| T028 Idempotency | Done | Job submission accepts `Idempotency-Key` and the database has a unique idempotency constraint; duplicate requests return the existing job. |
+| T029 Object storage adapter | Draft complete | A local checksum-preserving storage adapter exists and is tested. S3-compatible access control/signed URLs remain future work. |
+| T031 Health endpoints | Done | `/health/live` and `/health/ready` exist; readiness includes a database query and explicitly reports queue status. |
+| T032 Job submission API | Draft complete | Pydantic request validation, idempotency, job creation, and audit submission are implemented under FastAPI. Auth remains future work. |
+| T033 Job status API | Done | `GET /jobs/{job_id}` exposes lifecycle/state, attempt, and safe error summary fields. |
+| T034 Cancellation | Draft complete | `POST /jobs/{job_id}/cancel` uses lifecycle validation and records reason/audit; worker orphan cleanup remains future work. |
+| T035 Audit trail | Draft complete | Append-style audit events and tests exist for state transitions; immutability/RBAC enforcement remain future work. |
 
 ## Not completed or requiring manual decision, authorization, or implementation
 
@@ -35,7 +47,7 @@ Only the repository owner is a collaborator, so the one-approval requirement can
 |---|---|---|
 | T012 | Manual owner decision | Choose a license (or intentionally leave no license). Public visibility does not grant reuse rights. |
 | T017 / branch ruleset | Partial; manual settings required | CI is configured, but its first GitHub Actions run is `action_required` and has no checks yet. An owner must approve the workflow run in Actions. The ruleset currently requires a PR plus 1 approval, but only the owner is a collaborator; it also lacks a listed non-fast-forward rule. The integration denied ruleset update. Set approvals to 0 while solo, enable force-push protection, then set approvals to 1 after adding a collaborator; select `quality` and `codeql` checks once CI has reported them. |
-| T023–T035 | Not implemented | Requires approval of T022 DB decisions and a database/runtime choice; includes migrations, repository layer, state machine, Redis queue, idempotency, storage, API, auth and audit implementation. |
+| T023–T035 | Partially implemented | Core SQLite/PostgreSQL-ready schema, migrations, repository, state machine, local storage, health/status/cancel APIs, Redis adapter and audit are present. PostgreSQL credentials, Redis runtime smoke, DLQ/backoff worker, asset manifest, authentication and immutable audit enforcement remain. |
 | T036–T049 | Not implemented | Requires finalized API contract, guard policy, workflow engine, and approval/budget/checkpoint choices. Security-sensitive URL fetching and upload scanning need dedicated review and tests. |
 | T050–T101 | Not implemented | Research, generation, fact-check, rights, voice, render, metadata, caption, compliance, and publishing guards require provider/tool choices, licensed media/voice and substantial tests. Several are outside the current draft-only MVP. |
 | T102–T114 | Manual research/authorization + not implemented | Verify current official platform API terms, account eligibility, app review, OAuth scopes, and test accounts before any adapter implementation. Publishing remains explicitly out of scope for the current MVP. |
